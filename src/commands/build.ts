@@ -1,38 +1,49 @@
-import {Args, Command, Flags} from '@oclif/core'
-import {execNpm, runCommand} from '../common'
+import { Command } from 'commander'
+import { runNpmForComponent } from '../core/workspace.js'
+import type { CliDeps } from './types.js'
 
-export default class Build extends Command {
-  static args = {
-    component: Args.string({description: 'component'}),
-  }
+interface BuildOptions {
+  clean?: string | boolean
+  force?: boolean
+}
 
-  static description = 'The build command is used to invoke the build script from the package.json of each component of the extension.'
+export function createBuildCommand(deps: CliDeps): Command {
+  return new Command('build')
+    .description('Invoke the build script from package.json for each component of the extension.')
+    .argument('[component]', 'component directory (e.g. tasks, websites)')
+    .option(
+      '-c, --clean <value>',
+      'name of the folder that will be deleted before the process',
+      'outDirConfig',
+    )
+    .option('--no-clean', 'skip deleting the output folder before build')
+    .option('-f, --force', 'force build execution')
+    .addHelpText(
+      'after',
+      '\nExamples:\n  $ azde-scripts build\n  $ azde-scripts build tasks\n  $ azde-scripts build tasks -c dist\n',
+    )
+    .action((component: string | undefined, opts: BuildOptions) => {
+      const log = deps.logger ?? console.log
+      const cleanFolder = typeof opts.clean === 'string' ? opts.clean : undefined
 
-  static examples = [
-    '$ azde-scripts build',
-    '$ azde-scripts build tasks',
-  ]
+      if (cleanFolder) {
+        log(`The ${cleanFolder} directory will be removed before build`)
+      }
 
-  static flags = {
-    // flag with a value (-n, --name=VALUE)
-    clean: Flags.string({char: 'c', description: 'name of the folder that will be deleted before the process'}),
-    // flag with no value (-f, --force)
-    force: Flags.boolean({char: 'f'}),
-    help: Flags.help({char: 'h'}),
-  }
+      const runOptions = {
+        cwd: deps.cwd,
+        cleanFolder,
+        runner: deps.runner,
+        logger: log,
+      }
 
-  async run() {
-    const {args, flags} = await this.parse(Build)
-
-    const clean = flags.clean ?? 'outDirConfig'
-    this.log(`The ${clean} directory will be removed before build`)
-    if (args.component) {
-      this.log(`you input --component: ${args.component}`)
-      runCommand(args.component, execNpm, 'run build', flags.clean)
-    } else {
-      this.log('Build tasks and websites')
-      runCommand('tasks', execNpm, 'run build', flags.clean)
-      runCommand('websites', execNpm, 'run build', flags.clean)
-    }
-  }
+      if (component) {
+        log(`Building component: ${component}`)
+        runNpmForComponent(component, ['run', 'build'], runOptions)
+      } else {
+        log('Build tasks and websites')
+        runNpmForComponent('tasks', ['run', 'build'], runOptions)
+        runNpmForComponent('websites', ['run', 'build'], runOptions)
+      }
+    })
 }

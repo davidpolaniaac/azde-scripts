@@ -1,27 +1,30 @@
-import {Args, Command, Flags} from '@oclif/core'
-import {packageTask, runCommand} from '../common'
+import { Command } from 'commander'
+import { packageTaskDir } from '../core/packager.js'
+import { runForComponent } from '../core/workspace.js'
+import type { CliDeps } from './types.js'
 
-export default class Package extends Command {
-  static args = {
-    component: Args.string({description: 'component', required: false}),
-  }
+export function createPackageCommand(deps: CliDeps): Command {
+  return new Command('package')
+    .description(
+      'Copy task assets into outDir and install production dependencies (--omit=dev) for packaging.',
+    )
+    .argument('[component]', 'component directory (default: tasks)')
+    .option('-f, --force', 'force package execution')
+    .addHelpText('after', '\nExamples:\n  $ azde-scripts package\n  $ azde-scripts package tasks\n')
+    .action((component: string | undefined) => {
+      const log = deps.logger ?? console.log
+      const runOptions = {
+        cwd: deps.cwd,
+        logger: log,
+      }
+      const pack = (dir: string) => packageTaskDir(dir, deps.runner)
 
-  static description = 'The package command is used to invoke the install script from the package.json of each component of the extension.'
-
-  static flags = {
-    // flag with no value (-f, --force)
-    force: Flags.boolean({char: 'f'}),
-    help: Flags.help({char: 'h'}),
-  }
-
-  async run() {
-    const {args} = await this.parse(Package)
-    if (args.component) {
-      this.log(`you input --component: ${args.component}`)
-      runCommand(args.component, packageTask, 'i --only=production')
-    } else {
-      this.log('Package tasks and websites')
-      runCommand('tasks', packageTask, 'i --only=production')
-    }
-  }
+      if (component) {
+        log(`Packaging component: ${component}`)
+        runForComponent(component, pack, runOptions)
+      } else {
+        log('Package tasks')
+        runForComponent('tasks', pack, runOptions)
+      }
+    })
 }

@@ -1,0 +1,57 @@
+{
+  "manifestVersion": 1,
+  "id": "<%= id %>",
+  "version": "1.0.0",
+  "name": "<%= name %>",
+  "description": "<%= description %>",
+  "publisher": "<%= publisher %>",
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "demands": [],
+  "categories": ["Azure Pipelines"],
+  "icons": {
+    "default": "static/images/logo.png"
+  },
+  "tags": ["<%= name %>"],
+  "scopes": [],
+  "content": {
+    "details": {
+      "path": "static/overview.md"
+    },
+    "license": {
+      "path": "static/license.md"
+    }
+  },
+  "links": {
+    "getstarted": {
+      "uri": "https://www.<%= publisher %>.com/help/getstarted"
+    },
+    "support": {
+      "uri": "https://www.<%= publisher %>.com/support"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/<%= publisher %>/<%= id %>"
+  },
+  "branding": {
+    "color": "rgb(34, 34, 34)",
+    "theme": "dark"
+  },
+  "screenshots": [
+    {
+      "path": "static/images/screen1.png"
+    }
+  ],
+  "badges": [],
+  "files": [
+    {
+      "path": "static",
+      "addressable": true
+    }
+  ],
+  "contributions": []
+}

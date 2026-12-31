@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new feature or improvement for azde-scripts
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What workflow or pain point does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the CLI command, flag, or template behavior you would like.
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+{
+  "name": "<%= id %>",
+  "version": "1.0.0",
+  "description": "<%= description %>",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "prettier": "prettier --config .prettierrc \"**/*.{ts,tsx}\" --write",
+    "format:check": "prettier --config .prettierrc --check \"**/*.{ts,tsx}\"",
+    "lint": "eslint .",
+    "validate": "npx azde-scripts validate --strict",
+    "test": "jest --clearCache && jest --coverage --passWithNoTests",
+    "prebuild": "npx azde-scripts install",
+    "build": "npx azde-scripts build",
+    "package": "npx azde-scripts package",
+    "clean": "node -e \"require('node:fs').rmSync('./dist', { recursive: true, force: true })\"",
+    "create": "tfx extension create --output-path dist --overrides-file config/release.json --rev-version",
+    "create:dev": "tfx extension create --output-path dist --overrides-file config/dev.json --rev-version"
+  },
+  "keywords": [
+    "azure",
+    "devops",
+    "extension"
+  ],
+  "author": "<%= publisher %>",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "jest": "^30.5.2",
+    "jest-sonar": "^0.2.16",
+    "prettier": "^3.10.3",
+    "tfx-cli": "^0.24.2",
+    "ts-jest": "^29.4.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}

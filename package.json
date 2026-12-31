@@ -1,74 +1,71 @@
 {
   "name": "azde-scripts",
-  "description": "this tool makes it easy to create, compile, test, and package azure devops extensions",
-  "version": "2.0.2",
+  "version": "3.0.0",
+  "description": "CLI and scaffolder to create, compile, test, and package Azure DevOps extensions",
+  "type": "module",
   "author": "David Polania",
-  "bin": {
-    "azde-scripts": "./bin/run",
-    "azde": "./bin/run",
-    "pola-ext": "./bin/run"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidpolaniaac/azde-scripts.git"
   },
   "bugs": "https://github.com/davidpolaniaac/azde-scripts/issues",
-  "dependencies": {
-    "@oclif/core": "^3.5.0",
-    "@oclif/plugin-help": "^6.0.3",
-    "fs-extra": "^11.1.1",
-    "generator-azure-devops-extension": "*",
-    "rimraf": "^5.0.5",
-    "tslib": "^2.6.2",
-    "yeoman-environment": "^3.19.3"
-  },
-  "devDependencies": {
-    "@oclif/prettier-config": "^0.2.1",
-    "@oclif/test": "^3.0.2",
-    "@types/chai": "^4.3.9",
-    "@types/fs-extra": "^11.0.3",
-    "@types/mocha": "^10.0.3",
-    "@types/node": "^20.8.7",
-    "@types/rimraf": "^3.0.2",
-    "@types/yeoman-environment": "^2.10.10",
-    "chai": "^4.3.10",
-    "eslint": "^8.51.0",
-    "eslint-config-oclif": "^5.0.0",
-    "eslint-config-oclif-typescript": "^3.0.6",
-    "mocha": "^10.2.0",
-    "nyc": "^15.1.0",
-    "oclif": "^4.0.3",
-    "shx": "^0.3.4",
-    "ts-node": "^10.9.1",
-    "typescript": "^5.2.2"
-  },
-  "engines": {
-    "node": ">=16.0.0"
-  },
-  "files": [
-    "/bin",
-    "/lib",
-    "/npm-shrinkwrap.json",
-    "/oclif.manifest.json"
-  ],
   "homepage": "https://github.com/davidpolaniaac/azde-scripts",
   "keywords": [
-    "oclif"
+    "azure-devops",
+    "azure-pipelines",
+    "extension",
+    "scaffolder",
+    "cli",
+    "tfx"
   ],
-  "license": "MIT",
-  "main": "lib/index.js",
-  "oclif": {
-    "commands": "./lib/commands",
-    "bin": "azde-scripts",
-    "plugins": [
-      "@oclif/plugin-help"
-    ]
+  "engines": {
+    "node": ">=22.12.0"
   },
-  "repository": "davidpolaniaac/azde-scripts",
+  "bin": {
+    "azde-scripts": "./bin/run.js",
+    "azde": "./bin/run.js"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "templates"
+  ],
   "scripts": {
-    "postpack": "shx rm -f oclif.manifest.json",
-    "posttest": "eslint . --ext .ts --config .eslintrc",
-    "prepack": "npm run build && oclif manifest && oclif readme",
-    "test": "nyc --extension .ts mocha --forbid-only \"test/**/*.test.ts\"",
-    "version": "oclif readme && git add README.md",
-    "build": "shx rm -rf dist && tsc -b",
-    "format": "eslint . --ext .ts --config .eslintrc --fix"
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('lib', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build && npm run lint && npm run format:check && npm test"
   },
-  "types": "lib/index.d.ts"
+  "dependencies": {
+    "@clack/prompts": "^1.9.1",
+    "commander": "^15.1.0",
+    "ejs": "^7.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/ejs": "^3.1.5",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
 }

@@ -1,0 +1,34 @@
+{
+  "id": "<%= uuid %>",
+  "name": "<%= taskid %>",
+  "friendlyName": "<%= taskfriendlyname %>",
+  "description": "<%= taskdescription %>",
+  "helpMarkDown": "",
+  "category": "Utility",
+  "author": "<%= taskauthor %>",
+  "visibility": ["Build", "Release"],
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "instanceNameFormat": "Echo $(samplestring)",
+  "inputs": [
+    {
+      "name": "samplestring",
+      "type": "string",
+      "label": "Sample String",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "A sample string"
+    }
+  ],
+  "execution": {
+    "Node20_1": {
+      "target": "index.js"
+    },
+    "Node24": {
+      "target": "index.js"
+    }
+  }
+}

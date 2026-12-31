@@ -1,27 +1,24 @@
-import {Args, Command, Flags} from '@oclif/core'
+import { Command } from 'commander'
+import type { CliDeps } from './types.js'
 
-export default class Hello extends Command {
-  static args = {
-    name: Args.string({description: 'name', required: false}),
-  }
+interface HelloOptions {
+  force?: boolean
+  name?: string
+}
 
-  static description = 'Additional Information'
-
-  static examples = ['$ azde-scripts hello David']
-
-  static flags = {
-    // flag with no value (-f, --force)
-    force: Flags.boolean({char: 'f'}),
-    help: Flags.help({char: 'h'}),
-    // flag with a value (-n, --name=VALUE)
-    name: Flags.string({char: 'n', description: 'name to print'}),
-  }
-
-  async run() {
-    const {args, flags} = await this.parse(Hello)
-
-    const name = flags.name ?? args.name ?? 'world'
-    this.log(`Hello ${name} from here`)
-    this.log(`This library was created with the purpose of helping to more easily create the extensions of azure devops`)
-  }
+export function createHelloCommand(deps: CliDeps): Command {
+  return new Command('hello')
+    .description('Additional information about azde-scripts')
+    .argument('[name]', 'name')
+    .option('-f, --force', 'force flag')
+    .option('-n, --name <value>', 'name to print')
+    .addHelpText('after', '\nExamples:\n  $ azde-scripts hello David\n')
+    .action((nameArg: string | undefined, opts: HelloOptions) => {
+      const log = deps.logger ?? console.log
+      const name = opts.name ?? nameArg ?? 'world'
+      log(`Hello ${name} from here`)
+      log(
+        'This library was created with the purpose of helping to more easily create Azure DevOps extensions',
+      )
+    })
 }

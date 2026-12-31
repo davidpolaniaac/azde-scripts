@@ -1,0 +1,17 @@
+{
+  "name": "<%= taskid %>",
+  "version": "1.0.0",
+  "description": "<%= taskdescription %>",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "author": "<%= taskauthor %>",
+  "license": "MIT",
+  "dependencies": {
+    "azure-pipelines-task-lib": "^5.285.0"
+  }
+}

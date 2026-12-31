@@ -1,0 +1,45 @@
+{
+  "name": "website",
+  "version": "1.0.0",
+  "description": "Azure DevOps web extension hub",
+  "keywords": [
+    "extensions",
+    "Azure DevOps"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('./dist', { recursive: true, force: true })\"",
+    "compile": "npm run clean && webpack --mode production",
+    "compile:dev": "npm run clean && webpack --mode development",
+    "build": "npm run compile",
+    "build:dev": "npm run compile:dev",
+    "start": "webpack --mode production",
+    "start:dev": "webpack serve --mode development"
+  },
+  "dependencies": {
+    "azure-devops-extension-sdk": "^4.2.0",
+    "azure-devops-ui": "^2.283.0",
+    "react": "~16.14.0",
+    "react-dom": "~16.14.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "~6.9.1",
+    "@testing-library/react": "^12.1.5",
+    "@types/react": "~16.14.72",
+    "@types/react-dom": "~16.9.25",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.5",
+    "jest-environment-jsdom": "^30.5.2",
+    "sass": "^1.109.0",
+    "sass-loader": "^17.2.0",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.6.2",
+    "typescript": "~5.9.3",
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
+  }
+}
